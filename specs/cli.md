@@ -522,8 +522,7 @@ The flagship memory verb, named for the word an agent reaches for first. The pre
 `recall` is not a command: it fails `VALIDATION_ERROR` (exit 2) with the targeted hint
 ``recall is now `search` ``, a hint carrying the same phrase and flags (`recall flange --since 1y` →
 ``Run `agent-recall-axi search flange --since 1y` ``), and the usage line, so a remembered `recall` costs one corrected call,
-not a guess. (The library function keeps the name `recall`; `api.md`.) Why `search`:
-[0006](decisions/0006-cli-verb-search-not-recall.md).
+not a guess. (The library function keeps the name `recall`; `api.md`.)
 
 "Have I dealt with this before?" in one call: `find` across every session the agent can read,
 grouped by session.
