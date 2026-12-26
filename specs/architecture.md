@@ -167,8 +167,8 @@ of events per kind. The tool name of every tool-use id seen (which decides, for 
 late duplicate result is a `human.answer`) is the rest of that state; it is stored once per table
 as a list stamped with the seq that introduced each entry, and a checkpoint's share is the entries
 before its seq. Together these are the whole classification context: nothing else a line's
-classification reads is carried from earlier lines. Why checkpoints carry this state:
-[0001](decisions/0001-checkpoints-carry-classifier-state.md). The table's tail record holds the same state
+classification reads is carried from earlier lines. Not a scan back to the enclosing turn
+start, because that is an unbounded backward scan. The table's tail record holds the same state
 after the last indexed line, which is where an append resumes, so a table extended across appends
 equals one built cold. The per-kind counts give listings an exact `<matching>`, and the cumulative
 counts let a seek pick its start checkpoint without scanning. The table also lists the window
