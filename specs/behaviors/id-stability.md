@@ -46,7 +46,7 @@ ids point at different lines and the tool must not hide it:
   is discarded. An empty file or a first line still being written records no head hash, so the
   append that completes it is never a rewrite. The line-offset table carries its own copy of
   these fields at its last-indexed seq and is discarded on the same evidence
-  (`architecture.md#cache`). Why its own record: [0002](../decisions/0002-offset-table-is-its-own-record.md).
+  (`architecture.md#cache`).
 - A listing over a file marked `rewritten` since the last read carries `notice: session file was
   rewritten since <time>; ids printed earlier may have moved` once, then the mark clears.
 - Validation for the Claude Code adapter includes a fixture that appends to a file between two
