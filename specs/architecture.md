@@ -342,7 +342,7 @@ an unreleased development build. Work merges to `develop`; only the `Release: v*
 against it first, so two workflows keep the flow: `main-guard.yml`, a required check on PRs into
 `main`, fails any head other than `develop` or `hotfix/*`; `main-retarget.yml`
 (`pull_request_target`, API calls only, never checks out the PR's code) moves any other PR onto
-`develop` on open and says so.
+`develop` on open and says so. Why: [0003](decisions/0003-main-is-the-default-branch.md).
 
 ## CI
 
