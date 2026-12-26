@@ -234,8 +234,7 @@ before any file is opened.
 
 ## Build and distribution
 
-Two channels from one source, both committed to the same tag. Why the name `agent-recall-axi`:
-[0005](decisions/0005-name-agent-recall-axi.md).
+Two channels from one source, both committed to the same tag:
 
 1. **npm package** `agent-recall-axi`: `tsc` → `dist/`, `bin` → `dist/bin/agent-recall-axi.js`,
    `files: [dist, skills/agent-recall-axi, LICENSE, README.md]`, `engines.node >= 22`. Install
