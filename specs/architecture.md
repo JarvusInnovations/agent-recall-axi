@@ -157,6 +157,7 @@ The **line-offset table** is its own record and carries its own identity: the la
 the byte offset just past that line, the first line's hash and the last indexed line's offset,
 length and hash. A table whose identity no longer matches the file (shorter, head or last indexed
 line changed) is discarded, whatever the identity record says, so a stale table is never used.
+Why its own record: [0002](decisions/0002-offset-table-is-its-own-record.md).
 Only complete lines are indexed; a trailing line still being written is left for the next
 extension. Each checkpoint (lines 1, 257, 513, …) records the line's byte offset and the
 classification state at that line, so a read started there classifies exactly as a scan from the
