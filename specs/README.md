@@ -30,6 +30,8 @@ specs/
     privacy.md         local files only, no network, cache rules
     time-and-scope.md  --from/--to/--since grammar, --before/--after counts, project scope
     errors.md          codes, exit codes, what is not an error
+  decisions/           decision records: the options weighed for one choice and why the
+                       others lost (NNNN-slug.md); frozen once accepted, never current behavior
 ```
 
 ## Conventions
@@ -45,6 +47,12 @@ specs/
 - Vocabulary: *entry* (a file line), *event* (a row), *kind*, *authority*, *turn*, *window*,
   *pointer*, *sidecar*, *silent entry*. Commands use plain verbs; these words appear in docs and
   `--help` only.
+
+## Decisions
+
+`decisions/` holds one record per question where real alternatives were weighed. A spec rule
+shaped by one links to it in one line. Protocol: `.agents/skills/specops/references/decisions-protocol.md`;
+list and check them with `.agents/skills/specops/scripts/specops decisions`.
 
 ## Plans
 
