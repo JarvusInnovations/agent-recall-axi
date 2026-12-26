@@ -142,8 +142,8 @@ Sessions in scope, most recently active first.
 
 Default schema: `sessions[N]{id,last,turns,title}` — four columns (AXI §2) — `id` is `<s8>`; `last`
 is `MM-DD HH:MM` plus a relative suffix (`11-07 14:02 (3m ago)`); `turns` is the human-prompt
-count; `title` per `data-model.md#session`. Why `started` is not a default column:
-[0004](decisions/0004-sessions-drops-started-not-a-principle-exception.md).
+count; `title` per `data-model.md#session`. Not `started` as a fifth
+default column, because `last` already dates and orders the listing.
 
 Extra fields: `started` (`MM-DD HH:MM`), `uuid`, `path`, `project`, `bytes`, `lines`, `calls`, `compactions`, `humans`,
 `live`, `kind`, `parent`, `model`.
