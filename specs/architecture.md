@@ -157,6 +157,8 @@ The **line-offset table** is its own record and carries its own identity: the la
 the byte offset just past that line, the first line's hash and the last indexed line's offset,
 length and hash. A table whose identity no longer matches the file (shorter, head or last indexed
 line changed) is discarded, whatever the identity record says, so a stale table is never used.
+Not inside the identity record, because that would rewrite a ~100 KB record on every read and let
+the two records' writes race.
 Only complete lines are indexed; a trailing line still being written is left for the next
 extension. Each checkpoint (lines 1, 257, 513, …) records the line's byte offset and the
 classification state at that line, so a read started there classifies exactly as a scan from the
@@ -166,7 +168,8 @@ of events per kind. The tool name of every tool-use id seen (which decides, for 
 late duplicate result is a `human.answer`) is the rest of that state; it is stored once per table
 as a list stamped with the seq that introduced each entry, and a checkpoint's share is the entries
 before its seq. Together these are the whole classification context: nothing else a line's
-classification reads is carried from earlier lines. The table's tail record holds the same state
+classification reads is carried from earlier lines. Not a scan back to the enclosing turn
+start, because that is an unbounded backward scan. The table's tail record holds the same state
 after the last indexed line, which is where an append resumes, so a table extended across appends
 equals one built cold. The per-kind counts give listings an exact `<matching>`, and the cumulative
 counts let a seek pick its start checkpoint without scanning. The table also lists the window
